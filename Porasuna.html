@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jui Sumaiya — Porasuna Routine & Lifestyle</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2e;
+      --muted:#aab6d3;
+      --text:#eef2ff;
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --line:rgba(255,255,255,.08);
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      background: radial-gradient(1200px 600px at 15% 10%, rgba(124,92,255,.25), transparent 55%),
+                  radial-gradient(1000px 500px at 85% 30%, rgba(34,197,94,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px; max-width:1100px; margin:0 auto;}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), #31d1ff);
+      box-shadow: 0 10px 20px rgba(124,92,255,.25);
+      display:grid; place-items:center; font-weight:800;
+    }
+    .brand h1{font-size:16px; margin:0}
+    .brand p{margin:0; color:var(--muted); font-size:12px}
+    .navlinks{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      transition:.2s ease;
+    }
+    .chip:hover{border-color:rgba(124,92,255,.55); color:var(--text)}
+    .hero{
+      padding:36px 0 10px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(17,27,46,.92), rgba(17,27,46,.72));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .hero h2{margin:6px 0 8px; font-size:34px; line-height:1.2}
+    .hero .sub{margin:0; color:var(--muted)}
+    .badgeRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .badge{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(124,92,255,.12);
+      border:1px solid rgba(124,92,255,.25);
+      font-size:13px;
+      color:#dcd6ff;
+    }
+    .badge .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(124,92,255,.12);
+    }
+    .sideBox h3{margin:0 0 8px; font-size:16px}
+    .sideBox ul{margin:0; padding-left:18px; color:var(--muted)}
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .sectionTitle{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin:0 0 10px;
+    }
+    .sectionTitle h3{margin:0; font-size:18px}
+    .hint{color:var(--muted); font-size:13px}
+    .pill{
+      font-size:12px; color: #d9ffe9;
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.25);
+      padding:6px 10px; border-radius:999px;
+    }
+    .tableWrap{overflow:auto}
+    table{width:100%; border-collapse:separate; border-spacing:0; min-width:680px}
+    th, td{
+      text-align:left;
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+      color:var(--muted);
+      font-size:14px;
+      vertical-align:top;
+    }
+    th{color:var(--text); font-weight:700; position:sticky; top:0; background: rgba(17,27,46,.95)}
+    td strong{color:var(--text)}
+    tr:hover td{background: rgba(255,255,255,.03); color:#dfe6ff}
+    .kpiRow{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .kpi{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .kpi .num{font-size:22px; font-weight:800; margin:0}
+    .kpi .lbl{margin:4px 0 0; color:var(--muted); font-size:13px}
+    .list{
+      margin:0; padding:0; list-style:none; display:grid; gap:10px;
+    }
+    .item{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .icon{
+      width:34px; height:34px;
+      border-radius:12px;
+      background: rgba(124,92,255,.12);
+      border:1px solid rgba(124,92,255,.25);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      color:#dcd6ff;
+      font-weight:800;
+    }
+    .item h4{margin:0; font-size:15px}
+    .item p{margin:3px 0 0; color:var(--muted); font-size:13px}
+    .controls{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;
+    }
+    button{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 12px;
+      border-radius:12px;
+      background: rgba(124,92,255,.14);
+      border:1px solid rgba(124,92,255,.28);
+      color:#e9e6ff;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    button:hover{transform: translateY(-1px); background: rgba(124,92,255,.20)}
+    .ghost{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color: var(--muted);
+      font-weight:700;
+    }
+    .ghost:hover{color:var(--text); border-color:rgba(255,255,255,.18)}
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      border-left: 3px solid rgba(124,92,255,.55);
+      padding-left:10px;
+    }
+    .footer{
+      margin-top:22px;
+      padding:18px;
+      color:var(--muted);
+      text-align:center;
+      border-top:1px solid var(--line);
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .small{
+      font-size:12px; color:var(--muted)
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr; }
+      .grid{grid-template-columns: 1fr}
+      .kpiRow{grid-template-columns: 1fr}
+      .twoCol{grid-template-columns: 1fr}
+      table{min-width: 620px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="inner">
+      <div class="brand">
+        <div class="logo">JS</div>
+        <div>
+          <h1>Jui Sumaiya</h1>
+          <p>Porasuna Routine & Lifestyle</p>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Primary navigation">
+        <a class="chip" href="#routine">Routine</a>
+        <a class="chip" href="#study">Study System</a>
+        <a class="chip" href="#lifestyle">Lifestyle</a>
+        <a class="chip" href="#goals">Goals</a>
+        <a class="chip" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="card">
+        <p class="pill" style="display:inline-block; margin:0;">Personal Dashboard</p>
+        <h2>শান্ত, ফোকাসড, কনসিস্টেন্ট — জুই সুমাইয়ার পড়াশোনা ও লাইফস্টাইল</h2>
+        <p class="sub">
+          এই ওয়েবসাইটে জুইয়ের দৈনিক রুটিন, স্টাডি সিস্টেম, স্বাস্থ্যকর অভ্যাস এবং লক্ষ্যগুলো সুন্দরভাবে সাজানো আছে।
+          চাইলে নিচের “Edit Mode” দিয়ে নিজের মতো করে লিখা বদলাতে পারো।
+        </p>
+
+        <div class="badgeRow">
+          <div class="badge"><span class="dot"></span>Daily Focus: <b>Deep Study + Revision</b></div>
+          <div class="badge"><span class="dot" style="background:var(--accent2); box-shadow:0 0 0 6px rgba(34,197,94,.12)"></span>Health: <b>Sleep + Walk</b></div>
+          <div class="badge"><span class="dot" style="background:#ffcc00; box-shadow:0 0 0 6px rgba(255,204,0,.12)"></span>Habit: <b>Consistency</b></div>
+        </div>
+
+        <div class="controls">
+          <button id="toggleEdit">✍️ Edit Mode: OFF</button>
+          <button class="ghost" id="resetSample">↩ Reset Sample Text</button>
+          <button class="ghost" id="downloadHTML">⬇ Download HTML</button>
+        </div>
+
+        <div class="note">
+          <b>Tip:</b> “Edit Mode” ON করলে সব জায়গার লেখা ক্লিক করে সরাসরি পরিবর্তন করতে পারবে।
+          (কোনো ডেটা সার্ভারে যায় না—সব তোমার ব্রাউজারেই থাকে।)
+        </div>
+      </div>
+
+      <aside class="card sideBox">
+        <h3>আজকের Mini Checklist</h3>
+        <ul id="miniChecklist">
+          <li><span contenteditable="false">১টা টপিক deep study + notes</span></li>
+          <li><span contenteditable="false">১টা quick revision (20–30 min)</span></li>
+          <li><span contenteditable="false">পানি ৮ গ্লাস + ২০ মিনিট হাঁটা</span></li>
+          <li><span contenteditable="false">রাতে ফোন কমিয়ে sleep routine</span></li>
+        </ul>
+
+        <div class="kpiRow">
+          <div class="kpi">
+            <p class="num" id="kpiStudy">4</p>
+            <p class="lbl">Study Blocks (Target)</p>
+          </div>
+          <div class="kpi">
+            <p class="num" id="kpiBreak">10</p>
+            <p class="lbl">Break Minutes / Block</p>
+          </div>
+          <div class="kpi">
+            <p class="num" id="kpiSleep">7.5</p>
+            <p class="lbl">Sleep Hours (Goal)</p>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:12px">
+          KPI সংখ্যা বদলাতে: Edit Mode ON → সংখ্যায় ক্লিক করে লিখে দাও।
+        </p>
+      </aside>
+    </section>
+
+    <!-- ROUTINE -->
+    <section class="grid" id="routine">
+      <div class="card">
+        <div class="sectionTitle">
+          <h3>🕒 Daily Routine (Sample)</h3>
+          <span class="hint">সময়গুলো নিজের মতো সেট করো</span>
+        </div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>সময়</th>
+                <th>কাজ</th>
+                <th>ফোকাস / নোট</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong contenteditable="false">06:30 – 07:00</strong></td>
+                <td contenteditable="false"><strong>Wake up + Water</strong></td>
+                <td contenteditable="false">হালকা স্ট্রেচিং, ফোন avoid</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">07:00 – 08:00</strong></td>
+                <td contenteditable="false"><strong>Light Study / Reading</strong></td>
+                <td contenteditable="false">সকালে মাইন্ড ফ্রেশ—কঠিন টপিক</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">08:00 – 09:00</strong></td>
+                <td contenteditable="false"><strong>Breakfast + Plan</strong></td>
+                <td contenteditable="false">দিনের 3 goal লিখে নেওয়া</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">10:00 – 12:00</strong></td>
+                <td contenteditable="false"><strong>Deep Work Block</strong></td>
+                <td contenteditable="false">Pomodoro 50/10 × 2</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">12:30 – 14:00</strong></td>
+                <td contenteditable="false"><strong>Lunch + Rest</strong></td>
+                <td contenteditable="false">10–20 মিনিট nap (optional)</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">15:00 – 17:00</strong></td>
+                <td contenteditable="false"><strong>Practice + MCQ</strong></td>
+                <td contenteditable="false">ভুলগুলো নোটে লিখে রাখা</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">17:30 – 18:30</strong></td>
+                <td contenteditable="false"><strong>Walk / Exercise</strong></td>
+                <td contenteditable="false">মন রিফ্রেশ, স্ট্রেস কমে</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">20:30 – 21:30</strong></td>
+                <td contenteditable="false"><strong>Revision</strong></td>
+                <td contenteditable="false">Spaced repetition + flashcards</td>
+              </tr>
+              <tr>
+                <td><strong contenteditable="false">22:30 – 23:00</strong></td>
+                <td contenteditable="false"><strong>Wind Down + Sleep</strong></td>
+                <td contenteditable="false">স্ক্রিন কম, বই/দোয়া/জার্নাল</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note">
+          <b>Rules:</b> সকালে “hard topic”, বিকেলে “practice”, রাতে “revision”—এই তিনটা বজায় রাখলে রুটিন কাজ করে।
+        </p>
+      </div>
+
+      <!-- STUDY SYSTEM -->
+      <div class="card" id="study">
+        <div class="sectionTitle">
+          <h3>📚 Study System</h3>
+          <span class="hint">একদম simple কিন্তু effective</span>
+        </div>
+
+        <ul class="list">
+          <li class="item">
+            <div class="icon">1</div>
+            <div>
+              <h4 contenteditable="false">Plan (5 মিনিট)</h4>
+              <p contenteditable="false">আজকের 3টা কাজ: Topic + Practice + Revision</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">2</div>
+            <div>
+              <h4 contenteditable="false">Deep Study (50/10)</h4>
+              <p contenteditable="false">৫০ মিনিট পড়া + ১০ মিনিট break (ফোন না)</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">3</div>
+            <div>
+              <h4 contenteditable="false">Active Recall</h4>
+              <p contenteditable="false">পড়ে শেষ করে চোখ বন্ধ করে নিজের ভাষায় লিখে/বলে দেখা</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">4</div>
+            <div>
+              <h4 contenteditable="false">Spaced Revision</h4>
+              <p contenteditable="false">১ দিন, ৩ দিন, ৭ দিন গ্যাপে রিভিশন (ফ্ল্যাশকার্ড)</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">5</div>
+            <div>
+              <h4 contenteditable="false">Error Notebook</h4>
+              <p contenteditable="false">MCQ/প্র্যাকটিসে ভুল → ভুলের কারণ → সঠিক নিয়ম</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="note" contenteditable="false">
+          <b>Mini hack:</b> যে টপিক “কঠিন” লাগে, সেটা সকালে ১ ব্লক—এক সপ্তাহেই confidence বেড়ে যাবে।
+        </p>
+      </div>
+    </section>
+
+    <!-- LIFESTYLE + HABITS -->
+    <section class="twoCol" id="lifestyle">
+      <div class="card">
+        <div class="sectionTitle">
+          <h3>🌿 Lifestyle & Habits</h3>
+          <span class="hint">Balanced routine</span>
+        </div>
+
+        <ul class="list">
+          <li class="item">
+            <div class="icon">💧</div>
+            <div>
+              <h4 contenteditable="false">Hydration</h4>
+              <p contenteditable="false">দিনে ৮ গ্লাস পানি, পড়ার মাঝে পানি = energy boost</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">🥗</div>
+            <div>
+              <h4 contenteditable="false">Simple Food</h4>
+              <p contenteditable="false">হালকা খাবার—study focus বাড়ে (heavy oily কম)</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">🚶</div>
+            <div>
+              <h4 contenteditable="false">Walk / Light Exercise</h4>
+              <p contenteditable="false">প্রতিদিন ২০–৩০ মিনিট—স্ট্রেস কমে, ঘুম ভালো হয়</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">😴</div>
+            <div>
+              <h4 contenteditable="false">Sleep Routine</h4>
+              <p contenteditable="false">রাতে একই সময়ে ঘুম, সকালে সহজে উঠতে পারবে</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">📵</div>
+            <div>
+              <h4 contenteditable="false">Screen Discipline</h4>
+              <p contenteditable="false">পড়ার সময় “Do Not Disturb” + সোশ্যাল মিডিয়া সময় বেঁধে</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="sectionTitle">
+          <h3>🧠 Mindset</h3>
+          <span class="hint">Motivation → System</span>
+        </div>
+
+        <ul class="list">
+          <li class="item">
+            <div class="icon">✅</div>
+            <div>
+              <h4 contenteditable="false">Small steps, every day</h4>
+              <p contenteditable="false">কম পড়লেও নিয়মিত পড়া—এটাই আসল win</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">🎯</div>
+            <div>
+              <h4 contenteditable="false">Goal clarity</h4>
+              <p contenteditable="false">আজকের লক্ষ্য লিখে রাখলে procrastination কমে</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">🧩</div>
+            <div>
+              <h4 contenteditable="false">Understand > Memorize</h4>
+              <p contenteditable="false">Concept clear করলে exam এ speed + accuracy বাড়ে</p>
+            </div>
+          </li>
+          <li class="item">
+            <div class="icon">📝</div>
+            <div>
+              <h4 contenteditable="false">Daily reflection</h4>
+              <p contenteditable="false">রাতে ২ লাইন: আজ কী শিখলাম, কাল কী ঠিক করব</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="note" contenteditable="false">
+          <b>Reminder:</b> “Perfect day” দরকার নেই—“consistent day” হলেই যথেষ্ট।
+        </p>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="grid" id="goals">
+      <div class="card">
+        <div class="sectionTitle">
+          <h3>🏁 Weekly Goals</h3>
+          <span class="hint">Track progress</span>
+        </div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Goal</th>
+                <th>Target</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td contenteditable="false"><strong>Chapter Completion</strong></td>
+                <td contenteditable="false">2 chapters / week</td>
+                <td contenteditable="false">🟡 In progress</td>
+              </tr>
+              <tr>
+                <td contenteditable="false"><strong>Practice Sets</strong></td>
+                <td contenteditable="false">5 sets</td>
+                <td contenteditable="false">🟢 On track</td>
+              </tr>
+              <tr>
+                <td contenteditable="false"><strong>Revision</strong></td>
+                <td contenteditable="false">3 sessions</td>
+                <td contenteditable="false">🟡 In progress</td>
+              </tr>
+              <tr>
+                <td contenteditable="false"><strong>Health</strong></td>
+                <td contenteditable="false">Walk 5 days</td>
+                <td contenteditable="false">🟢 On track</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note" contenteditable="false">
+          Status emoji: 🟢 good, 🟡 running, 🔴 need work — Edit Mode ON করে বদলাও।
+        </p>
+      </div>
+
+      <div class="card" id="contact">
+        <div class="sectionTitle">
+          <h3>📩 Contact / Notes</h3>
+          <span class="hint">Personal space</span>
+        </div>
+
+        <p contenteditable="false" id="contactText" style="color:var(--muted); margin-top:0">
+          এখানে জুই সুমাইয়ার জন্য motivational note / quote / study reminder লিখতে পারো।
+        </p>
+
+        <div class="item" style="margin-top:10px">
+          <div class="icon">✨</div>
+          <div>
+            <h4 contenteditable="false">Today’s Quote</h4>
+            <p contenteditable="false">“Consistency beats intensity.”</p>
+          </div>
+        </div>
+
+        <div class="note" contenteditable="false">
+          চাইলে এই সেকশনে Instagram/Facebook/Gmail link বসাতে পারো।
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div contenteditable="false">
+        © <span id="year"></span> — Jui Sumaiya Routine Website • Made with ❤️ (HTML/CSS/JS)
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const toggleEditBtn = $("toggleEdit");
+    const resetBtn = $("resetSample");
+    const downloadBtn = $("downloadHTML");
+
+    const editableTargets = () => Array.from(document.querySelectorAll("[contenteditable]"));
+
+    // Set current year
+    $("year").textContent = new Date().getFullYear();
+
+    // Store original HTML for reset
+    const originalHTML = document.documentElement.outerHTML;
+
+    function setEditMode(on){
+      // Make selected parts editable
+      const toMakeEditable = [
+        // text blocks
+        ...document.querySelectorAll("td, p, h4, strong, li span, li, h2"),
+      ];
+
+      toMakeEditable.forEach(el => {
+        // Avoid editing buttons/nav/year
+        if (el.closest(".nav")) return;
+        if (el.id === "year") return;
+        if (el.tagName === "BUTTON") return;
+        if (el.classList.contains("chip")) return;
+
+        // Allow editing for meaningful content nodes only
+        // Skip empty table cells? we'll keep it.
+        el.setAttribute("contenteditable", on ? "true" : "false");
+      });
+
+      toggleEditBtn.textContent = on ? "✍️ Edit Mode: ON" : "✍️ Edit Mode: OFF";
+      toggleEditBtn.style.background = on ? "rgba(34,197,94,.14)" : "rgba(124,92,255,.14)";
+      toggleEditBtn.style.borderColor = on ? "rgba(34,197,94,.28)" : "rgba(124,92,255,.28)";
+    }
+
+    let editMode = false;
+    toggleEditBtn.addEventListener("click", () => {
+      editMode = !editMode;
+      setEditMode(editMode);
+    });
+
+    // Reset sample text by reloading original HTML
+    resetBtn.addEventListener("click", () => {
+      const ok = confirm("Reset করলে তোমার করা সব edit হারিয়ে যাবে। Continue?");
+      if(!ok) return;
+      document.open();
+      document.write(originalHTML);
+      document.close();
+    });
+
+    // Download current HTML
+    downloadBtn.addEventListener("click", () => {
+      const blob = new Blob([document.documentElement.outerHTML], {type:"text/html;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jui-sumaiya-routine.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Start in non-edit mode
+    setEditMode(false);
+  </script>
+</body>
+</html>
